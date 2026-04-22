@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "DummyJSON QA Collection",
+    "_postman_id": "qa-dummyjson-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET Products - OK",
+      "request": {
+        "method": "GET",
+        "url": "https://dummyjson.com/products"
+      }
+    },
+    {
+      "name": "GET Products - Invalid Limit",
+      "request": {
+        "method": "GET",
+        "url": "https://dummyjson.com/products?limit=-1"
+      }
+    },
+    {
+      "name": "GET Product by ID - OK",
+      "request": {
+        "method": "GET",
+        "url": "https://dummyjson.com/products/1"
+      }
+    },
+    {
+      "name": "GET Product by ID - Not Found",
+      "request": {
+        "method": "GET",
+        "url": "https://dummyjson.com/products/99999"
+      }
+    },
+    {
+      "name": "POST Login - OK",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"username\": \"kminchelle\", \"password\": \"0lelplR\" }"
+        },
+        "url": "https://dummyjson.com/auth/login"
+      }
+    },
+    {
+      "name": "POST Login - Invalid",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"username\": \"wrong\", \"password\": \"wrong\" }"
+        },
+        "url": "https://dummyjson.com/auth/login"
+      }
+    },
+    {
+      "name": "GET Carts - OK",
+      "request": {
+        "method": "GET",
+        "url": "https://dummyjson.com/carts"
+      }
+    },
+    {
+      "name": "POST Add Product - OK",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"title\": \"Test Product\", \"price\": 100 }"
+        },
+        "url": "https://dummyjson.com/products/add"
+      }
+    },
+    {
+      "name": "POST Add Product - Invalid Payload",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"title\": 123, \"price\": \"abc\" }"
+        },
+        "url": "https://dummyjson.com/products/add"
+      }
+    }
+  ]
+}
